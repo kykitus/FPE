@@ -1,0 +1,472 @@
+[gd_scene load_steps=10 format=3 uid="uid://dsluywjbs8oa"]
+
+[ext_resource type="Script" uid="uid://ci5bn5del72iy" path="res://addons/poisson_disk_sampler/src/poisson_disk_sampler_node.gd" id="1_ei2cw"]
+[ext_resource type="PackedScene" uid="uid://da1o7bwvrqj60" path="res://addons/poisson_disk_sampler/src/point.res" id="2_7sjmh"]
+[ext_resource type="Script" uid="uid://dq8tkhit6h7av" path="res://addons/poisson_disk_sampler/src/points_animator.gd" id="3_q6mj4"]
+[ext_resource type="Shader" uid="uid://dq5xw8p1wi3yt" path="res://addons/new_shader.gdshader" id="4_7sjmh"]
+
+[sub_resource type="Animation" id="Animation_nrp3y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointsAnimator:index_scaled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_vsff7"]
+resource_name = "filled"
+length = 0.001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointsAnimator:index_scaled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_o4otn"]
+resource_name = "loop"
+length = 17.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointsAnimator:index_scaled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10, 12, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h1cut"]
+_data = {
+&"RESET": SubResource("Animation_nrp3y"),
+&"filled": SubResource("Animation_vsff7"),
+&"loop": SubResource("Animation_o4otn")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dd0sq"]
+shader = ExtResource("4_7sjmh")
+shader_parameter/resolution = Vector2(600, 400)
+shader_parameter/line_color = Color(0.2, 0.3, 0.5, 1)
+shader_parameter/thickness = 2.0
+shader_parameter/brightness = 2.0
+
+[node name="PoissonTestScene" type="Node2D"]
+
+[node name="PoissonDiskSampler2D" type="Node2D" parent="."]
+script = ExtResource("1_ei2cw")
+min_dist = 3.5
+max_attempts = 5
+points = Array[Vector2i]([Vector2i(30, 7), Vector2i(31, 11), Vector2i(35, 5), Vector2i(30, 0), Vector2i(32, 14), Vector2i(26, 14), Vector2i(35, 10), Vector2i(35, 15), Vector2i(25, 6), Vector2i(28, 16), Vector2i(36, 1), Vector2i(39, 8), Vector2i(32, 2), Vector2i(34, 19), Vector2i(26, 19), Vector2i(20, 16), Vector2i(39, 13), Vector2i(37, 17), Vector2i(37, 20), Vector2i(18, 8), Vector2i(19, 4), Vector2i(22, 3), Vector2i(26, 1), Vector2i(25, 9), Vector2i(38, 3), Vector2i(42, 0), Vector2i(41, 3), Vector2i(42, 8), Vector2i(45, 6), Vector2i(31, 25), Vector2i(28, 22), Vector2i(24, 25), Vector2i(20, 11), Vector2i(17, 13), Vector2i(16, 16), Vector2i(18, 19), Vector2i(42, 15), Vector2i(34, 22), Vector2i(37, 26), Vector2i(43, 20), Vector2i(14, 6), Vector2i(14, 9), Vector2i(49, 7), Vector2i(49, 1), Vector2i(31, 30), Vector2i(27, 26), Vector2i(21, 20), Vector2i(20, 24), Vector2i(26, 30), Vector2i(22, 31), Vector2i(13, 19), Vector2i(12, 12), Vector2i(10, 16), Vector2i(47, 19), Vector2i(48, 12), Vector2i(40, 29), Vector2i(34, 31), Vector2i(40, 25), Vector2i(44, 24), Vector2i(47, 23), Vector2i(46, 15), Vector2i(14, 1), Vector2i(7, 4), Vector2i(10, 2), Vector2i(10, 7), Vector2i(7, 9), Vector2i(24, 33), Vector2i(28, 32), Vector2i(31, 36), Vector2i(16, 33), Vector2i(19, 34), Vector2i(21, 27), Vector2i(18, 29), Vector2i(24, 36), Vector2i(6, 17), Vector2i(7, 13), Vector2i(8, 20), Vector2i(41, 32), Vector2i(38, 34), Vector2i(46, 29), Vector2i(2, 1), Vector2i(2, 10), Vector2i(3, 6), Vector2i(27, 38), Vector2i(30, 41), Vector2i(33, 39), Vector2i(36, 39), Vector2i(14, 39), Vector2i(12, 35), Vector2i(12, 31), Vector2i(14, 26), Vector2i(23, 41), Vector2i(19, 37), Vector2i(0, 19), Vector2i(2, 14), Vector2i(3, 22), Vector2i(43, 35), Vector2i(26, 42), Vector2i(30, 46), Vector2i(25, 46), Vector2i(34, 44), Vector2i(42, 39), Vector2i(37, 43), Vector2i(9, 40), Vector2i(15, 44), Vector2i(19, 41), Vector2i(6, 34), Vector2i(8, 27), Vector2i(21, 47), Vector2i(4, 25), Vector2i(33, 49), Vector2i(37, 49), Vector2i(43, 43), Vector2i(48, 41), Vector2i(3, 38), Vector2i(6, 45), Vector2i(9, 44), Vector2i(3, 41), Vector2i(13, 49), Vector2i(3, 30), Vector2i(7, 49), Vector2i(1, 45), Vector2i(3, 47)])
+points = Array[Vector2i]([Vector2i(30, 7), Vector2i(31, 11), Vector2i(35, 5), Vector2i(30, 0), Vector2i(32, 14), Vector2i(26, 14), Vector2i(35, 10), Vector2i(35, 15), Vector2i(25, 6), Vector2i(28, 16), Vector2i(36, 1), Vector2i(39, 8), Vector2i(32, 2), Vector2i(34, 19), Vector2i(26, 19), Vector2i(20, 16), Vector2i(39, 13), Vector2i(37, 17), Vector2i(37, 20), Vector2i(18, 8), Vector2i(19, 4), Vector2i(22, 3), Vector2i(26, 1), Vector2i(25, 9), Vector2i(38, 3), Vector2i(42, 0), Vector2i(41, 3), Vector2i(42, 8), Vector2i(45, 6), Vector2i(31, 25), Vector2i(28, 22), Vector2i(24, 25), Vector2i(20, 11), Vector2i(17, 13), Vector2i(16, 16), Vector2i(18, 19), Vector2i(42, 15), Vector2i(34, 22), Vector2i(37, 26), Vector2i(43, 20), Vector2i(14, 6), Vector2i(14, 9), Vector2i(49, 7), Vector2i(49, 1), Vector2i(31, 30), Vector2i(27, 26), Vector2i(21, 20), Vector2i(20, 24), Vector2i(26, 30), Vector2i(22, 31), Vector2i(13, 19), Vector2i(12, 12), Vector2i(10, 16), Vector2i(47, 19), Vector2i(48, 12), Vector2i(40, 29), Vector2i(34, 31), Vector2i(40, 25), Vector2i(44, 24), Vector2i(47, 23), Vector2i(46, 15), Vector2i(14, 1), Vector2i(7, 4), Vector2i(10, 2), Vector2i(10, 7), Vector2i(7, 9), Vector2i(24, 33), Vector2i(28, 32), Vector2i(31, 36), Vector2i(16, 33), Vector2i(19, 34), Vector2i(21, 27), Vector2i(18, 29), Vector2i(24, 36), Vector2i(6, 17), Vector2i(7, 13), Vector2i(8, 20), Vector2i(41, 32), Vector2i(38, 34), Vector2i(46, 29), Vector2i(2, 1), Vector2i(2, 10), Vector2i(3, 6), Vector2i(27, 38), Vector2i(30, 41), Vector2i(33, 39), Vector2i(36, 39), Vector2i(14, 39), Vector2i(12, 35), Vector2i(12, 31), Vector2i(14, 26), Vector2i(23, 41), Vector2i(19, 37), Vector2i(0, 19), Vector2i(2, 14), Vector2i(3, 22), Vector2i(43, 35), Vector2i(26, 42), Vector2i(30, 46), Vector2i(25, 46), Vector2i(34, 44), Vector2i(42, 39), Vector2i(37, 43), Vector2i(9, 40), Vector2i(15, 44), Vector2i(19, 41), Vector2i(6, 34), Vector2i(8, 27), Vector2i(21, 47), Vector2i(4, 25), Vector2i(33, 49), Vector2i(37, 49), Vector2i(43, 43), Vector2i(48, 41), Vector2i(3, 38), Vector2i(6, 45), Vector2i(9, 44), Vector2i(3, 41), Vector2i(13, 49), Vector2i(3, 30), Vector2i(7, 49), Vector2i(1, 45), Vector2i(3, 47)])
+
+[node name="Polygon2D" type="Polygon2D" parent="PoissonDiskSampler2D"]
+color = Color(1, 1, 1, 0.050980393)
+polygon = PackedVector2Array(0, 0, 0, 0, 50, 0, 50, 50, 0, 50)
+
+[node name="Point" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(30, 7)
+
+[node name="@Marker2D@21587" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(31, 11)
+
+[node name="@Marker2D@21588" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(35, 5)
+
+[node name="@Marker2D@21589" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(30, 0)
+
+[node name="@Marker2D@21590" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(32, 14)
+
+[node name="@Marker2D@21591" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(26, 14)
+
+[node name="@Marker2D@21592" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(35, 10)
+
+[node name="@Marker2D@21593" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(35, 15)
+
+[node name="@Marker2D@21594" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(25, 6)
+
+[node name="@Marker2D@21595" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(28, 16)
+
+[node name="@Marker2D@21596" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(36, 1)
+
+[node name="@Marker2D@21597" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(39, 8)
+
+[node name="@Marker2D@21598" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(32, 2)
+
+[node name="@Marker2D@21599" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(34, 19)
+
+[node name="@Marker2D@21600" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(26, 19)
+
+[node name="@Marker2D@21601" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(20, 16)
+
+[node name="@Marker2D@21602" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(39, 13)
+
+[node name="@Marker2D@21603" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(37, 17)
+
+[node name="@Marker2D@21604" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(37, 20)
+
+[node name="@Marker2D@21605" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(18, 8)
+
+[node name="@Marker2D@21606" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(19, 4)
+
+[node name="@Marker2D@21607" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(22, 3)
+
+[node name="@Marker2D@21608" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(26, 1)
+
+[node name="@Marker2D@21609" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(25, 9)
+
+[node name="@Marker2D@21610" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(38, 3)
+
+[node name="@Marker2D@21611" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(42, 0)
+
+[node name="@Marker2D@21612" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(41, 3)
+
+[node name="@Marker2D@21613" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(42, 8)
+
+[node name="@Marker2D@21614" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(45, 6)
+
+[node name="@Marker2D@21615" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(31, 25)
+
+[node name="@Marker2D@21616" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(28, 22)
+
+[node name="@Marker2D@21617" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(24, 25)
+
+[node name="@Marker2D@21618" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(20, 11)
+
+[node name="@Marker2D@21619" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(17, 13)
+
+[node name="@Marker2D@21620" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(16, 16)
+
+[node name="@Marker2D@21621" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(18, 19)
+
+[node name="@Marker2D@21622" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(42, 15)
+
+[node name="@Marker2D@21623" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(34, 22)
+
+[node name="@Marker2D@21624" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(37, 26)
+
+[node name="@Marker2D@21625" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(43, 20)
+
+[node name="@Marker2D@21626" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(14, 6)
+
+[node name="@Marker2D@21627" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(14, 9)
+
+[node name="@Marker2D@21628" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(49, 7)
+
+[node name="@Marker2D@21629" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(49, 1)
+
+[node name="@Marker2D@21630" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(31, 30)
+
+[node name="@Marker2D@21631" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(27, 26)
+
+[node name="@Marker2D@21632" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(21, 20)
+
+[node name="@Marker2D@21633" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(20, 24)
+
+[node name="@Marker2D@21634" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(26, 30)
+
+[node name="@Marker2D@21635" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(22, 31)
+
+[node name="@Marker2D@21636" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(13, 19)
+
+[node name="@Marker2D@21637" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(12, 12)
+
+[node name="@Marker2D@21638" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(10, 16)
+
+[node name="@Marker2D@21639" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(47, 19)
+
+[node name="@Marker2D@21640" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(48, 12)
+
+[node name="@Marker2D@21641" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(40, 29)
+
+[node name="@Marker2D@21642" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(34, 31)
+
+[node name="@Marker2D@21643" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(40, 25)
+
+[node name="@Marker2D@21644" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(44, 24)
+
+[node name="@Marker2D@21645" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(47, 23)
+
+[node name="@Marker2D@21646" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(46, 15)
+
+[node name="@Marker2D@21647" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(14, 1)
+
+[node name="@Marker2D@21648" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(7, 4)
+
+[node name="@Marker2D@21649" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(10, 2)
+
+[node name="@Marker2D@21650" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(10, 7)
+
+[node name="@Marker2D@21651" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(7, 9)
+
+[node name="@Marker2D@21652" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(24, 33)
+
+[node name="@Marker2D@21653" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(28, 32)
+
+[node name="@Marker2D@21654" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(31, 36)
+
+[node name="@Marker2D@21655" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(16, 33)
+
+[node name="@Marker2D@21656" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(19, 34)
+
+[node name="@Marker2D@21657" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(21, 27)
+
+[node name="@Marker2D@21658" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(18, 29)
+
+[node name="@Marker2D@21659" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(24, 36)
+
+[node name="@Marker2D@21660" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(6, 17)
+
+[node name="@Marker2D@21661" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(7, 13)
+
+[node name="@Marker2D@21662" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(8, 20)
+
+[node name="@Marker2D@21663" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(41, 32)
+
+[node name="@Marker2D@21664" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(38, 34)
+
+[node name="@Marker2D@21665" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(46, 29)
+
+[node name="@Marker2D@21666" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(2, 1)
+
+[node name="@Marker2D@21667" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(2, 10)
+
+[node name="@Marker2D@21668" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(3, 6)
+
+[node name="@Marker2D@21669" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(27, 38)
+
+[node name="@Marker2D@21670" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(30, 41)
+
+[node name="@Marker2D@21671" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(33, 39)
+
+[node name="@Marker2D@21672" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(36, 39)
+
+[node name="@Marker2D@21673" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(14, 39)
+
+[node name="@Marker2D@21674" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(12, 35)
+
+[node name="@Marker2D@21675" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(12, 31)
+
+[node name="@Marker2D@21676" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(14, 26)
+
+[node name="@Marker2D@21677" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(23, 41)
+
+[node name="@Marker2D@21678" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(19, 37)
+
+[node name="@Marker2D@21679" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(0, 19)
+
+[node name="@Marker2D@21680" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(2, 14)
+
+[node name="@Marker2D@21681" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(3, 22)
+
+[node name="@Marker2D@21682" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(43, 35)
+
+[node name="@Marker2D@21683" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(26, 42)
+
+[node name="@Marker2D@21684" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(30, 46)
+
+[node name="@Marker2D@21685" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(25, 46)
+
+[node name="@Marker2D@21686" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(34, 44)
+
+[node name="@Marker2D@21687" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(42, 39)
+
+[node name="@Marker2D@21688" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(37, 43)
+
+[node name="@Marker2D@21689" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(9, 40)
+
+[node name="@Marker2D@21690" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(15, 44)
+
+[node name="@Marker2D@21691" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(19, 41)
+
+[node name="@Marker2D@21692" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(6, 34)
+
+[node name="@Marker2D@21693" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(8, 27)
+
+[node name="@Marker2D@21694" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(21, 47)
+
+[node name="@Marker2D@21695" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(4, 25)
+
+[node name="@Marker2D@21696" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(33, 49)
+
+[node name="@Marker2D@21697" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(37, 49)
+
+[node name="@Marker2D@21698" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(43, 43)
+
+[node name="@Marker2D@21699" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(48, 41)
+
+[node name="@Marker2D@21700" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(3, 38)
+
+[node name="@Marker2D@21701" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(6, 45)
+
+[node name="@Marker2D@21702" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(9, 44)
+
+[node name="@Marker2D@21703" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(3, 41)
+
+[node name="@Marker2D@21704" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(13, 49)
+
+[node name="@Marker2D@21705" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(3, 30)
+
+[node name="@Marker2D@21706" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(7, 49)
+
+[node name="@Marker2D@21707" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(1, 45)
+
+[node name="@Marker2D@21708" type="Marker2D" parent="PoissonDiskSampler2D/Polygon2D" instance=ExtResource("2_7sjmh")]
+position = Vector2(3, 47)
+
+[node name="PointsAnimator" type="Node2D" parent="PoissonDiskSampler2D"]
+z_index = 1
+script = ExtResource("3_q6mj4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PoissonDiskSampler2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_h1cut")
+}
+autoplay = "loop"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(25.145, 24.86)
+zoom = Vector2(17.43, 17.43)
+
+[node name="Grud" type="Node2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Grud"]
+material = SubResource("ShaderMaterial_dd0sq")
+offset_right = 50.0
+offset_bottom = 50.0

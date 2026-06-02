@@ -1,0 +1,32 @@
+sections:
+
+  - id: 0
+    src: -1
+    size: 40
+    rooms: 10
+    min_dist: 18
+
+  - id: 1
+    src: 0
+    size: 30
+    rooms: 6
+    min_dist: 16
+
+  - id: 1
+    src: 0
+    size: 30
+    rooms: 6
+    min_dist: 16
+
+  - id: 2
+    src: 0
+    size: 30
+    rooms: 5
+    min_dist: 16
+
+  - id: 2
+    src: 1
+    size: 30
+    rooms: 5
+    min_dist: 16
+

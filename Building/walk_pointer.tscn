@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://clwl64qeubwts"]
+
+[ext_resource type="Material" uid="uid://rgvmmqjlguqx" path="res://Resources/Debug/WPointMT.tres" id="1_1igkb"]
+[ext_resource type="Script" uid="uid://c5oxgcecsp200" path="res://Building/walk_pointer.gd" id="1_lyggb"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_lyggb"]
+material = ExtResource("1_1igkb")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8qvd7"]
+radius = 0.23
+
+[node name="WalkPointer" type="Node3D" unique_id=2116744567]
+script = ExtResource("1_lyggb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=607482771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0515639, 0)
+mesh = SubResource("SphereMesh_lyggb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=278835331]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1865669056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31569308, 0)
+shape = SubResource("SphereShape3D_8qvd7")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="StaticBody3D" unique_id=1015724424]
+aabb = AABB(-0.25, 0.2, -0.25, 0.5, 1, 0.5)
+
+[connection signal="input_event" from="StaticBody3D" to="." method="_on_static_body_3d_input_event"]
+[connection signal="screen_entered" from="StaticBody3D/VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_entered"]
+[connection signal="screen_exited" from="StaticBody3D/VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

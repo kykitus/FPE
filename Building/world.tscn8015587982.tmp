@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvxi3813loxg5"]
+
+[ext_resource type="Texture2D" uid="uid://bdyofmgcqcdbt" path="res://icon.svg" id="1_1ms3g"]
+[ext_resource type="PackedScene" uid="uid://rn4x6mxhkaxp" path="res://Entities/Player/player.tscn" id="2_e2221"]
+
+[node name="World" type="Node3D"]
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(53.885, 0, 0, 0, -2.355388e-06, 53.885, 0, -53.885, -2.355388e-06, 0, -0.40344268, 0)
+texture = ExtResource("1_1ms3g")
+
+[node name="Player" parent="." instance=ExtResource("2_e2221")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6943827, 0.7182839, 0.6671004)
